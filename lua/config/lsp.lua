@@ -9,6 +9,14 @@ local servers = {
 	svelte = { cmd = { "svelteserver", "--stdio" }, filetypes = { "svelte" }, root_markers = { "package.json", ".git" } },
 	eslint = { cmd = { "vscode-eslint-language-server", "--stdio" }, filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "svelte" }, root_markers = { "eslint.config.js", "eslint.config.mjs", "eslint.config.cjs", ".eslintrc", ".eslintrc.json", "package.json" } },
 	zls = { cmd = { "zls" }, filetypes = { "zig", "zir" }, root_markers = { "zls.json", "build.zig", ".git" } },
+	lever_lsp = {
+		cmd = {
+			vim.fn.executable("lever-lsp") == 1 and "lever-lsp"
+				or vim.fn.expand("~/me/project/lever/lang/apps/lever_lsp/lever-lsp"),
+		},
+		filetypes = { "lever" },
+		root_markers = { ".git", "std", "compiler" },
+	},
 }
 
 for name, config in pairs(servers) do
